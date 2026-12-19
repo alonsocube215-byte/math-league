@@ -2,13 +2,19 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ליגת המתמטיקה">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E⚽%3C/text%3E%3C/svg%3E">
 <title>ליגת המתמטיקה 2026/27 ⚽ אליפות כיתה ו'</title>
 <meta name="claude:search" content="משחק תרגול במתמטיקה לכיתה ו' בעולם של ליגת העל בכדורגל. בוחרים קבוצה, משחקים 7 מחזורים של 3 שאלות על שברים, מספרים עשרוניים, פאונים ופירמידות, וכל תשובה נכונה היא שער. יש טבלת ליגה חיה, פנדלים של בונוס, הסברים לטעויות ומשוב אישי בסוף. Math practice quiz game themed on Israeli football.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--c1:#22c55e;--c2:#ffffff;--ink:#06210f;--bg:#070b1a;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--txt:#eef2ff;--mut:#a5b0cf;--ok:#22c55e;--bad:#ef4444;--gold:#fbbf24}
+:root{--c1:#22c55e;--c2:#ffffff;--ink:#06210f;--bg:#070b1a;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--txt:#eef2ff;--mut:#a5b0cf;--ok:#22c55e;--bad:#ef4444;--gold:#fbbf24;--hi:color-mix(in srgb,var(--c1) 55%,#fff)}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{font-family:'Rubik','Heebo','Assistant','Segoe UI',Arial,sans-serif;color:var(--txt);background:var(--bg);min-height:100vh;overflow-x:hidden}
@@ -17,13 +23,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:
  radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--c2) 22%,transparent),transparent 70%),
  radial-gradient(1200px 700px at 50% 120%,rgba(34,197,94,.25),transparent 70%),var(--bg);transition:background 1s}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(#000,transparent 60%)}
-button{font-family:inherit;cursor:pointer}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
 .wrap{max-width:980px;margin:0 auto;padding:16px}
 .hidden{display:none!important}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 h1,h2,h3{margin:0}
 .btn{border:0;border-radius:14px;padding:12px 20px;font-size:17px;font-weight:700;background:rgba(255,255,255,.12);color:var(--txt);transition:transform .12s,filter .2s,background .2s}
-.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+@media(hover:hover){.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .btn.primary{background:var(--c1);color:var(--ink);box-shadow:0 8px 30px color-mix(in srgb,var(--c1) 50%,transparent)}
@@ -40,7 +47,7 @@ h1,h2,h3{margin:0}
 /* ---------- START ---------- */
 .hero{position:relative;overflow:hidden;border-radius:28px;padding:30px 26px;background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 70%,#000) ,#0b1430 70%);border:1px solid var(--line);margin-bottom:16px}
 .hero h1{font-size:clamp(34px,6vw,62px);font-weight:900;letter-spacing:-1px;line-height:1}
-.hero h1 span{color:var(--c1);text-shadow:0 0 30px color-mix(in srgb,var(--c1) 60%,transparent)}
+.hero h1 span{color:var(--hi);text-shadow:0 0 30px color-mix(in srgb,var(--c1) 60%,transparent)}
 .hero .sub{margin-top:10px;font-size:18px;color:#dbe3ff}
 .hero .pills{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
 .pill{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:500}
@@ -54,7 +61,7 @@ h1,h2,h3{margin:0}
 @media(max-width:820px){.grid2{grid-template-columns:1fr}.hero .ball{display:none}}
 .teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
 .team{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:rgba(255,255,255,.05);border:2px solid transparent;color:var(--txt);font-size:15px;font-weight:700;text-align:right;transition:.2s}
-.team:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+@media(hover:hover){.team:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}}
 .team.sel{border-color:var(--c1);background:color-mix(in srgb,var(--c1) 20%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--c1) 25%,transparent)}
 .team svg{flex:none}
 .field{display:flex;flex-direction:column;gap:6px;margin-top:12px}
@@ -74,7 +81,7 @@ h1,h2,h3{margin:0}
 .sb-min{font-size:13px;color:#9fe;margin-top:2px}
 .statbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-weight:700;font-size:15px}
-.stat b{color:var(--c1)}
+.stat b{color:var(--hi)}
 .fire{animation:pulse .8s infinite alternate}
 @keyframes pulse{to{transform:scale(1.08);filter:drop-shadow(0 0 8px orange)}}
 .ticker{background:rgba(0,0,0,.4);border-right:4px solid var(--c1);border-radius:10px;padding:8px 12px;font-size:15px;margin-bottom:10px;min-height:38px;display:flex;align-items:center;gap:8px}
@@ -116,7 +123,7 @@ h1,h2,h3{margin:0}
 .nl .hit{fill:transparent;cursor:crosshair}
 .qactions{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
 .hintbox{margin-top:12px;background:rgba(251,191,36,.12);border:1px dashed var(--gold);border-radius:14px;padding:12px 14px;font-size:17px;line-height:1.6}
-.fb{margin-top:14px;border-radius:18px;padding:16px;font-size:17px;line-height:1.7;animation:pop .35s}
+.fb{scroll-margin-top:100px;margin-top:14px;border-radius:18px;padding:16px;font-size:17px;line-height:1.7;animation:pop .35s}
 .fb.ok{background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.5)}
 .fb.bad{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.5)}
 .fb h3{font-size:22px;margin-bottom:6px}
@@ -177,7 +184,7 @@ table.lg tr.zr td:first-child{border-right:4px solid #ef4444}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}}
 .kpi{background:rgba(255,255,255,.06);border-radius:16px;padding:12px;text-align:center}
-.kpi .v{font-size:30px;font-weight:900;color:var(--c1)}
+.kpi .v{font-size:30px;font-weight:900;color:var(--hi)}
 .kpi .l{font-size:13px;color:var(--mut)}
 .fbsec{margin:14px 0;padding:14px;border-radius:16px;line-height:1.7}
 .fbsec.g{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.4)}
@@ -191,13 +198,82 @@ details.mis summary{cursor:pointer;font-weight:700}
 .lb li.meRow{outline:2px solid var(--c1);background:color-mix(in srgb,var(--c1) 22%,transparent)}
 .livebadge{background:#ef4444;color:#fff;font-size:11px;font-weight:900;border-radius:6px;padding:2px 6px;animation:blink 1.2s infinite;margin-left:6px}
 .lb .rk{width:28px;font-weight:900;text-align:center}
-.lb .sc{margin-inline-start:auto;font-weight:900;color:var(--c1)}
+.lb .sc{margin-inline-start:auto;font-weight:900;color:var(--hi)}
 .topgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .topbtn{padding:14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--txt);text-align:right;font-size:16px;font-weight:700}
 .topbtn small{display:block;color:var(--mut);font-weight:400;margin-top:4px}
 .topbtn:hover{border-color:var(--c1)}
 .iconbtn{position:fixed;bottom:14px;left:14px;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.5);color:#fff;font-size:20px}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
+
+.nlnudge{display:flex;justify-content:center;gap:12px;margin-top:8px;direction:ltr}
+.nlnudge .btn{min-width:64px;font-size:20px;padding:8px 16px}
+/* ---------- PHONE ---------- */
+@media(max-width:600px){
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ .wrap{padding:10px calc(10px + env(safe-area-inset-right)) 10px calc(10px + env(safe-area-inset-left))}
+ .card{padding:14px;border-radius:18px}
+ h2{font-size:19px}
+ .step{width:24px;height:24px;margin-left:6px;font-size:14px}
+ .hero{padding:16px 14px;border-radius:20px;margin-bottom:12px}
+ .hero .pill:first-child{font-size:12px;padding:4px 10px}
+ .hero h1{font-size:40px}
+ .hero .sub{font-size:15px;margin-top:6px}
+ .hero .pills{display:none}
+ .countdown{font-size:14px;margin-top:10px}
+ .grid2{gap:12px}
+ .teams{grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+ .team{padding:7px 8px;gap:6px;font-size:13px;line-height:1.2;border-radius:12px}
+ .team svg{width:28px;height:28px}
+ .kitbig svg{width:120px;height:120px}
+ .field{margin-top:8px}
+ .rules{padding-inline-start:18px;font-size:15px}
+ #lbRefresh{min-height:40px}
+ .iconbtn{width:40px;height:40px;font-size:18px;bottom:calc(12px + env(safe-area-inset-bottom));left:calc(10px + env(safe-area-inset-left))}
+ /* game */
+ .scoreboard{position:sticky;top:calc(4px + env(safe-area-inset-top));z-index:30;padding:6px 8px;gap:6px;border-radius:16px}
+ .sb-team,.sb-team.away{flex-direction:column;gap:2px;font-size:12px;text-align:center;align-items:center}
+ .sb-team svg{width:30px;height:30px}
+ .sb-team span{max-width:100%}
+ .sb-score{font-size:28px;padding:0 8px;letter-spacing:1px}
+ .sb-min{font-size:11px}
+ .statbar{gap:5px;margin:8px 0}
+ .stat{font-size:12px;padding:4px 8px;border-radius:10px}
+ .ticker{font-size:13px;min-height:32px;padding:6px 10px;margin-bottom:8px}
+ #pitch{margin-bottom:8px}
+ .qcard{scroll-margin-top:96px}
+ .qmeta{gap:6px;margin-bottom:8px}
+ .tag{font-size:12px;padding:4px 9px}
+ .qprompt{font-size:19px;line-height:1.55}
+ .qvisual{margin:10px 0}
+ .opts{gap:8px}
+ .opt{min-height:54px;padding:10px 12px;font-size:18px;border-radius:14px}
+ .numrow .inp{font-size:26px;max-width:220px}
+ .qactions,.stickbar{position:sticky;bottom:0;z-index:20;margin:12px -14px -14px;padding:10px 14px calc(10px + env(safe-area-inset-bottom)) 60px;background:linear-gradient(transparent,rgba(5,8,26,.92) 30%);border-radius:0 0 18px 18px;flex-wrap:nowrap}
+ .qactions .btn{padding:12px 12px;font-size:16px}
+ .qactions #btnKick{flex:1;font-size:20px}
+ .stickbar{text-align:center}
+ .stickbar .btn{width:100%;font-size:18px;padding:14px 12px}
+ .fb{padding:12px;font-size:16px}
+ .fb h3{font-size:19px}
+ .hintbox{font-size:16px}
+ .dot{width:20px;height:20px;font-size:10px}
+ .bigres .sc{font-size:44px}
+ .bigres svg{width:58px;height:58px}
+ .bigres .row{gap:10px!important;flex-wrap:nowrap}
+ .bigres .lbl{font-size:24px}
+ table.lg{font-size:13px}
+ table.lg th,table.lg td{padding:5px 2px}
+ .res{font-size:13px;padding:5px 6px}
+ .res .sc{font-size:15px;padding:2px 6px}
+ .trophy{font-size:84px}
+ .kpi .v{font-size:26px}
+ .endbtns .btn{flex:1 1 100%}
+ .topgrid{grid-template-columns:1fr}
+ .modal{max-height:88vh;max-height:88dvh}
+ .overlay{padding:10px}
+ .goalframe button{font-size:16px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -676,6 +752,7 @@ const Snd={on:LS.getItem('ml_snd')!=='0',ctx:null,
  bad(){this.tone(220,.35,'sawtooth',.08,0,110);this.noise(1,.12,500,.1)},
  click(){this.tone(900,.05,'square',.04)},
  ding(){this.tone(1046,.15,'triangle',.12);this.tone(1568,.25,'triangle',.1,.1)}};
+const PHONE=()=>matchMedia('(max-width:600px)').matches;
 function sndUI(){$('#sndBtn').textContent=Snd.on?'🔊':'🔇'}
 $('#sndBtn').onclick=()=>{Snd.on=!Snd.on;LS.setItem('ml_snd',Snd.on?'1':'0');sndUI();Snd.init()};sndUI();
 document.addEventListener('pointerdown',()=>Snd.init(),{once:true});
@@ -692,11 +769,11 @@ function fxLoop(){fxc.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.
 
 /* ============ VISUALS ============ */
 function nlineSVG(c){
- const{min,max,div,points=[],interactive}=c,W=680,L=40,Rr=640,n=(max-min)*div,x=t=>L+(Rr-L)*t/n;
- let s=`<svg class="nl" viewBox="0 0 ${W} 120" dir="ltr"><line class="axis" x1="${L-25}" y1="70" x2="${Rr+25}" y2="70"/><path d="M${Rr+25} 70 l-10 -6 v12z M${L-25} 70 l10 -6 v12z" fill="#fff"/>`;
- for(let t=0;t<=n;t++){const maj=t%div===0;s+=`<line class="${maj?'tkM':'tk'}" x1="${x(t)}" x2="${x(t)}" y1="${maj?52:60}" y2="${maj?88:80}"/>`;if(maj)s+=`<text x="${x(t)}" y="112" text-anchor="middle" font-size="22">${min+t/div}</text>`}
- for(const p of points)s+=`<circle cx="${x(p.t)}" cy="70" r="8" fill="var(--c1)" stroke="#000" stroke-width="2"/><text x="${x(p.t)}" y="40" text-anchor="middle" font-size="24" fill="var(--c1)" style="fill:var(--c1)">${p.label}</text>`;
- if(interactive)s+=`<g id="nlSel" style="display:none"><text x="0" y="48" text-anchor="middle" font-size="30">⚽</text><line x1="0" x2="0" y1="52" y2="88" stroke="var(--c1)" stroke-width="5"/></g><rect class="hit" x="0" y="0" width="${W}" height="120"/>`;
+ const{min,max,div,points=[],interactive}=c,W=680,L=40,Rr=640,n=(max-min)*div,x=t=>L+(Rr-L)*t/n,ph=PHONE(),fs=ph?38:22,H=ph?132:120;
+ let s=`<svg class="nl" viewBox="0 0 ${W} ${H}" dir="ltr"><line class="axis" x1="${L-25}" y1="70" x2="${Rr+25}" y2="70"/><path d="M${Rr+25} 70 l-10 -6 v12z M${L-25} 70 l10 -6 v12z" fill="#fff"/>`;
+ for(let t=0;t<=n;t++){const maj=t%div===0;s+=`<line class="${maj?'tkM':'tk'}" x1="${x(t)}" x2="${x(t)}" y1="${maj?52:60}" y2="${maj?88:80}"/>`;if(maj)s+=`<text x="${x(t)}" y="${ph?126:112}" text-anchor="middle" font-size="${fs}">${min+t/div}</text>`}
+ for(const p of points)s+=`<circle cx="${x(p.t)}" cy="70" r="8" fill="var(--c1)" stroke="#000" stroke-width="2"/><text x="${x(p.t)}" y="40" text-anchor="middle" font-size="${ph?36:24}" fill="var(--c1)" style="fill:var(--c1)">${p.label}</text>`;
+ if(interactive)s+=`<g id="nlSel" style="display:none"><text x="0" y="48" text-anchor="middle" font-size="30">⚽</text><line x1="0" x2="0" y1="52" y2="88" stroke="var(--c1)" stroke-width="5"/></g><rect class="hit" x="0" y="0" width="${W}" height="${H}"/>`;
  return s+'</svg>';
 }
 let shapeStop=null;
@@ -803,17 +880,23 @@ function showQ(){
  if(cur.kind==='mc'){ans.innerHTML=`<div class="opts">${cur.options.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span><span class="ex">${o.h}</span></button>`).join('')}</div>`;
   ans.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{Snd.click();ans.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');choice=+b.dataset.i;$('#btnKick').disabled=false})}
  else if(cur.kind==='num'){ans.innerHTML=`<div class="numrow"><input class="inp" id="numIn" inputmode="decimal" autocomplete="off" placeholder="?">${cur.unit?`<span class="unit">${cur.unit}</span>`:''}</div>`;
-  const inp=$('#numIn');inp.oninput=()=>{choice=inp.value;$('#btnKick').disabled=!dparse(inp.value)};setTimeout(()=>inp.focus({preventScroll:true}),50)}
+  const inp=$('#numIn');inp.oninput=()=>{choice=inp.value;$('#btnKick').disabled=!dparse(inp.value)};if(!PHONE())setTimeout(()=>inp.focus({preventScroll:true}),50);inp.onfocus=()=>{if(PHONE())setTimeout(()=>inp.scrollIntoView({behavior:'smooth',block:'center'}),300)}}
  else if(cur.kind==='line'){ans.innerHTML=`<div class="mut" style="text-align:center">👆 לחצו על הישר כדי לשים את הכדור</div>`;
   const svg=vis.querySelector('svg'),c=cur.visual,n=(c.max-c.min)*c.div;
-  svg.querySelector('.hit').onclick=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*680;let t=Math.round((px-40)/600*n);t=Math.max(0,Math.min(n,t));choice=t;const g=svg.querySelector('#nlSel');g.style.display='';g.setAttribute('transform',`translate(${40+600*t/n},0)`);Snd.click();$('#btnKick').disabled=false}}
+  const setT=(t,snd)=>{t=Math.max(0,Math.min(n,t));if(t===choice&&!snd)return;choice=t;const g=svg.querySelector('#nlSel');g.style.display='';g.setAttribute('transform',`translate(${40+600*t/n},0)`);Snd.click();$('#btnKick').disabled=false;if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}};
+  const tAt=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*680;return Math.round((px-40)/600*n)};
+  const hit=svg.querySelector('.hit');let drag=false;hit.style.touchAction='none';
+  hit.onpointerdown=e=>{if($('#qActions').classList.contains('hidden'))return;drag=true;try{hit.setPointerCapture(e.pointerId)}catch(_){}setT(tAt(e),true)};
+  hit.onpointermove=e=>{if(drag)setT(tAt(e))};hit.onpointerup=hit.onpointercancel=()=>{drag=false};
+  ans.innerHTML=`<div class="mut" style="text-align:center">👆 לחצו או גררו על הישר כדי לשים את הכדור</div><div class="nlnudge"><button class="btn" data-d="-1" aria-label="שנתה אחת שמאלה">◀</button><button class="btn" data-d="1" aria-label="שנתה אחת ימינה">▶</button></div>`;
+  ans.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(cur.kind!=='line'||$('#qActions').classList.contains('hidden'))return;setT((choice===null?Math.round(n/2):choice+ +b.dataset.d),true)})}
  if(S.mode==='season'){const base=[1,31,61][mi];let m=base;$('#sbMin').textContent=`${m}'`;clearInterval(minuteInt);minuteInt=setInterval(()=>{if(m<base+28){m++;$('#sbMin').textContent=`${m}'`}},2000)}
  else $('#sbMin').textContent='אימון';
  clearInterval(timerInt);timerInt=setInterval(()=>{$('#qTimer').textContent=`⏱ ${Math.floor((Date.now()-t0)/1000)}`},500);$('#qTimer').textContent='⏱ 0';
  ballTo([330,270,220][mi],[95,60,80][mi]);
  tick(pick(BUILD_LINES)(S.name));
  renderSB();
- $('#qcard').scrollIntoView({behavior:'smooth',block:'nearest'});
+ if(S.qi%3||!PHONE())$('#qcard').scrollIntoView({behavior:'smooth',block:PHONE()?'start':'nearest'});
 }
 $('#btnHint').onclick=()=>{usedHint=true;$('#qHint').innerHTML=`📺 <b>VAR בודק...</b> ${cur.hint}`;$('#qHint').classList.remove('hidden');$('#btnHint').disabled=true;Snd.ding();tick(`השופט הולך למסך ה-VAR... ${S.name} מקבל רמז.`)};
 $('#btnKick').onclick=()=>submit();
@@ -849,11 +932,11 @@ function submit(){
   <div class="sol">✅ <b>הדרך הנכונה:</b><br>${cur.explain}</div>
   <div class="book">📖 לחזרה: ${tp.book}</div></div>`;
  const last=S.mode==='season'?S.qi%3===2:S.qi===S.qs.length-1;
- $('#qFb').innerHTML=fb+`<div style="text-align:center;margin-top:12px"><button class="btn primary big" id="btnNext">${S.pendingBonus?'🎯 לפנדל הבונוס!':last?(S.mode==='season'?'🏁 שריקת סיום – לתוצאות המחזור':'🏁 לסיכום האימון'):'▶ להמשך המשחק'}</button></div>`;
+ $('#qFb').innerHTML=fb+`<div class="stickbar" style="text-align:center;margin-top:12px"><button class="btn primary big" id="btnNext">${S.pendingBonus?'🎯 לפנדל הבונוס!':last?(S.mode==='season'?'🏁 שריקת סיום – לתוצאות המחזור':'🏁 לסיכום האימון'):'▶ להמשך המשחק'}</button></div>`;
  $('#btnNext').onclick=next;
- setTimeout(()=>$('#qFb').scrollIntoView({behavior:'smooth',block:'nearest'}),ok?1200:700);
+ setTimeout(()=>$('#qFb').scrollIntoView({behavior:'smooth',block:PHONE()?'start':'nearest'}),ok?1200:700);
 }
-function bang(good){const b=$('#bang');b.className='goalbang'+(good?'':' opp');
+function bang(good){if(navigator.vibrate)try{navigator.vibrate(good?[60,40,120]:[200])}catch(e){}const b=$('#bang');b.className='goalbang'+(good?'':' opp');
  b.innerHTML=good?`<div class="g">גוווול!</div><div class="s">${esc(S.name)} #${esc(S.num)}</div>`:`<div class="g">${esc(S.match.opp.short||S.match.opp.name)} מבקיעה</div><div class="s">תכף נבין מה קרה 👇</div>`;
  setTimeout(()=>b.classList.add('hidden'),1700)}
 function next(){
@@ -910,7 +993,7 @@ function endMatch(){
    <div><h3 style="margin-bottom:8px">📺 תוצאות המחזור</h3>${res.map(r=>`<div class="res ${r.me?'me':''}"><div class="h">${kit(T(r.h),22)}${T(r.h).short}</div><span class="sc">${r.ga}-${r.gh}</span><div class="a">${kit(T(r.a),22)}${T(r.a).short}</div></div>`).join('')}
    <div class="stat" style="margin-top:12px;text-align:center">⭐ נקודות משחק: <b>${S.score}</b> · 🔥 רצף שיא: <b>${S.best}</b></div></div>
   </div>
-  <div style="text-align:center;margin-top:18px"><button class="btn primary big" id="btnRound">${last?'🏆 לטבלה הסופית ולמשוב האישי':`⚽ למחזור ${S.round+2}: נגד ${S.opps[S.round+1].name}`}</button></div></div>`;
+  <div class="stickbar" style="text-align:center;margin-top:18px"><button class="btn primary big" id="btnRound">${last?'🏆 לטבלה הסופית ולמשוב האישי':`⚽ למחזור ${S.round+2}: נגד ${S.opps[S.round+1].name}`}</button></div></div>`;
  show('sRound');
  $('#btnRound').onclick=()=>{if(last)return endGame();S.round++;S.qi++;show('sGame');startMatch()};
 }
@@ -952,7 +1035,7 @@ function endGame(){
   <h3 style="margin-top:16px">📊 ביצועים לפי נושא</h3><div class="bars">${Object.keys(by).map(bar).join('')}</div></div>
   ${mist.length?`<div class="card" style="margin-top:16px"><h2>🔁 חזרה על הטעויות (${mist.length})</h2><div class="mut" style="margin-bottom:8px">לחצו על שאלה כדי לראות את הפתרון המלא</div>${mist.map(h=>`<details class="mis"><summary>${TOPICS[h.topic].icon} ${h.prompt.replace(/<br>/g,' ')}</summary><div style="margin-top:8px;line-height:1.7">התשובה שלך: <b>${X(h.yourH||'—')}</b> · התשובה הנכונה: <b style="color:#4ade80">${X(h.answerH)}</b>${h.why?`<div class="fb bad" style="margin:6px 0;padding:8px">🔍 ${h.why}</div>`:''}<div class="fb ok" style="padding:8px">✅ ${h.explain}</div></div></details>`).join('')}</div>`:''}
   ${season?`<div class="grid2" style="margin-top:16px"><div class="card"><h2 style="margin-bottom:8px">📊 הטבלה הסופית</h2>${tableHTML(null)}</div><div class="card lb"><h2 style="margin-bottom:8px">🏆 לוח התוצאות של הכיתה</h2><div id="endRank"></div><div id="endBoard">${lbHTML(null)}</div></div></div>`:''}
-  <div class="card" style="margin-top:16px;text-align:center"><div class="row" style="justify-content:center">
+  <div class="card" style="margin-top:16px;text-align:center"><div class="row endbtns" style="justify-content:center">
    <button class="btn primary big" id="btnAgain">🔁 עונה חדשה (שאלות חדשות!)</button>
    <button class="btn" id="btnShare">📋 העתקת התוצאה לשליחה</button>
    <button class="btn ghost" id="btnMenu">🏠 לתפריט</button></div><div id="shareMsg" class="mut" style="margin-top:8px"></div></div>`;
@@ -965,6 +1048,7 @@ function endGame(){
  $('#btnAgain').onclick=()=>{if(S.mode==='train')newTraining(S.topic);else newSeason()};
  $('#btnMenu').onclick=()=>{show('sStart')};
  $('#btnShare').onclick=()=>{const txt=season?`⚽ ליגת המתמטיקה 2026/27\n${S.name} (#${S.num}) עם ${S.me.name}\n🏆 מקום ${pos} בטבלה · ${S.score} נקודות · ${pct}% דיוק · רצף שיא ${S.best}\n💪 חזק: ${strong.map(k=>TOPICS[k].short).join(', ')||'—'}\n🎯 לחזק: ${weak.map(k=>TOPICS[k].short).join(', ')||'אין!'}`:`🏋️ אימון ב${TOPICS[S.topic].name}: ${ok}/${n}`;
+  if(navigator.share&&PHONE()){navigator.share({text:txt+'\n'+location.href.split('?')[0]}).then(()=>$('#shareMsg').textContent='✅ נשלח!').catch(()=>{});return}
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>$('#shareMsg').textContent='✅ הועתק! אפשר להדביק בוואטסאפ').catch(()=>{$('#shareMsg').innerHTML=`<textarea class="inp" rows="5" style="font-size:14px">${esc(txt)}</textarea>`})};
 }
 function getLB(){try{return JSON.parse(LS.getItem('ml_lb')||'[]')}catch(e){return[]}}
@@ -1001,7 +1085,7 @@ setInterval(()=>{if(!$('#sStart').classList.contains('hidden')&&document.visibil
 
 /* ============ START SCREEN ============ */
 function renderTeams(){$('#teams').innerHTML=TEAMS.map(t=>`<button class="team ${sel.team&&sel.team.id===t.id?'sel':''}" data-id="${t.id}">${kit(t,34)}<span>${t.name}</span></button>`).join('');
- document.querySelectorAll('.team').forEach(b=>b.onclick=()=>{sel.team=T(b.dataset.id);applyTheme(sel.team);renderTeams();renderKit();$('#btnStart').disabled=false;Snd.init();Snd.ding()})}
+ document.querySelectorAll('.team').forEach(b=>b.onclick=()=>{sel.team=T(b.dataset.id);applyTheme(sel.team);renderTeams();renderKit();$('#btnStart').disabled=false;Snd.init();Snd.ding();if(PHONE())setTimeout(()=>$('#kitBig').closest('.card').scrollIntoView({behavior:'smooth',block:'start'}),250)})}
 function renderKit(){const t=sel.team||{c1:'#475569',c2:'#94a3b8',pat:'plain'};$('#kitBig').innerHTML=kit(t,170,$('#pName').value.trim()||'השם שלך',$('#pNum').value||'10')}
 $('#pName').oninput=renderKit;$('#pNum').oninput=renderKit;
 $('#btnStart').onclick=()=>{Snd.init();newSeason()};
